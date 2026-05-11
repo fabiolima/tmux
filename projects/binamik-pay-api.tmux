@@ -64,14 +64,6 @@ tmux select-layout -t "$session_name:dev" even-horizontal
 tmux new-window -t "$session_name" -n "dadbod" -c "$project_root"
 tmux send-keys -t "$session_name:dadbod" \
   "nvm use $node_version && "'nvim . "+lua vim.defer_fn(function() vim.cmd(\"DBUI\") vim.cmd(\"Neotree close\") end, 1000)"' Enter
-# tmux send-keys -t "$session_name:dadbod" \
-# 'nvim . "+lua vim.schedule(function() vim.cmd(\"DBUI\") vim.cmd(\"Neotree close\") end)"' Enter
-
-# tmux send-keys -t "$session_name:dadbod" \
-# 'nvim . "+autocmd VimEnter * DBUI | Neotree close"' Enter
-# tmux send-keys -t "$session_name:dadbod" \
-# 'nvim . -c "DBUI" -c "Neotree toggle"' Enter
-# tmux send-keys -t "$session_name:dadbod" "nvim . -c ':DBUI'" Enter
 
 # Focus on editor window before attaching
 tmux select-window -t "$session_name:editor"
