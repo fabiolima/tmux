@@ -6,6 +6,7 @@
 session_name="binamik-pay"
 project_root="/Users/fabio/projects/binamik/binamik-pay-api"
 node_version="22" # Versão do Node requerida pelo projeto
+nvim_project_config="$HOME/.config/nvim/projects/binamik-pay-api.lua"
 
 # Load nvm
 export NVM_DIR="$HOME/.nvm"
@@ -21,10 +22,6 @@ nvm use "$node_version" || {
 # Load environment variables
 cd "$project_root"
 source .env
-
-# Expose variables to TMUX session
-tmux set-environment -t "$session_name" DATABASE_URL "$DATABASE_URL"
-tmux set-environment -t "$session_name" DB_NAME "$DB_NAME"
 
 # Initialize Postgres and Redis
 echo "🚀 Inicializando Postgres e Redis..."
@@ -42,7 +39,7 @@ tmux new-session -d -s "$session_name" -x 200 -y 50 -c "$project_root"
 
 # Window 1: Editor (rename default window and open neovim)
 tmux rename-window -t "$session_name:1" "editor"
-tmux send-keys -t "$session_name:editor" "nvm use $node_version && nvim ." Enter
+tmux send-keys -t "$session_name:editor" "nvm use $node_version && NVIM_PROJECT_CONFIG=\"$nvim_project_config\" nvim ." Enter
 
 # Window 2: Server & Workers (split panes horizontally)
 tmux new-window -t "$session_name" -n "dev" -c "$project_root"
@@ -63,7 +60,7 @@ tmux select-layout -t "$session_name:dev" even-horizontal
 # Window 3: Dadbod (Neovim with database connection)
 tmux new-window -t "$session_name" -n "dadbod" -c "$project_root"
 tmux send-keys -t "$session_name:dadbod" \
-  "nvm use $node_version && "'nvim . "+lua vim.defer_fn(function() vim.cmd(\"DBUI\") vim.cmd(\"Neotree close\") end, 1000)"' Enter
+  "nvm use $node_version && NVIM_PROJECT_CONFIG=\"$nvim_project_config\" "'nvim . "+lua vim.defer_fn(function() vim.cmd(\"DBUI\") vim.cmd(\"Neotree close\") end, 1000)"' Enter
 
 # Focus on editor window before attaching
 tmux select-window -t "$session_name:editor"
